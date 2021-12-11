@@ -89,7 +89,7 @@ This code creates a stateless widget to act as the app screen, using a Material 
 
 At this point, you should be able to run your app in Android Studio. To do this, you can either run an AVD and attach it to that virtual device, or you can choose to run it on your browser by selecting from the drop-down menu. Flutter allows you to run the app locally on Google Chrome, which is what we recommend for this tutorial. Your app should look like this on Chrome when you hit the green “run” button on Android Studio:
 
-[image II](https://github.com/hancain/swiftPokedex/blob/master/images/357%20II.pdf)
+![](https://github.com/hancain/swiftPokedex/blob/master/images/357%20I.png)
 
 [image description: tab in Google Chrome web browser. The tab text reads "Welcome to Flutter". The URL indicates that this is from localhost. The web page has a blue bar similar to the previous image, but this one has centered text and reads "Compound Word Inventor". Centered in the middle of the web page is the text "Compound Word Inventor" in small sans serif font on a light grey background.]
 
