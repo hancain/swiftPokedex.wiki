@@ -79,7 +79,8 @@ class MyApp extends StatelessWidget {
       ),
     );
   }
-}```
+}
+```
 
 
 This code creates a stateless widget to act as the app screen, using a Material app with a segmented constructor that sets the app’s top bar, title, and body text. Almost everything in Flutter is a widget. 
@@ -95,14 +96,16 @@ Add english_words to your Flutter dependencies in the pubspec.yaml file of your 
 ```dependencies:
     flutter:
         sdk: flutter
-    english_words: ^4.0.0```
+    english_words: ^4.0.0
+```
 
 Android Studio should prompt you that this is not installed, and offer a “pub get” button. Click on this button to actually install the package.
 
 Import the package using an import statement in lib/main.dart:
 
 ```import 'package:english_words/english_words.dart';
-import 'package:flutter/material.dart';```
+import 'package:flutter/material.dart';
+```
 
 Now you can use the package.
 
@@ -124,7 +127,8 @@ In your lib/main.dart file, within your class, make the changes so that the code
 ),
 );
   }
-}```
+}
+```
 
 Now, run your app if it’s not already running, or hit “rerun” in Android Studio to use the hot reload feature of Flutter. This feature allows you to run your app with the code changes, without losing the previous state of your app and having to start over from the beginning screen (this is more useful for a complicated app). Every time you hit rerun to trigger a hot reload of your app, a different compound word should appear.
 
