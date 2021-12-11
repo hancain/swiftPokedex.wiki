@@ -154,7 +154,7 @@ Now we want to update our TextField label to prompt the user to ender a decimal 
 
 ```labelText: 'Decimal number'```
 
-Now we need to make sure the user only enters numeric values into our text bar. In our TextField we want to decale the following properties. InputFormatter assures that our input is of a certain type, and keyboard type will pull up a numeric keyboard for mobile users:
+Now we need to make sure the user only enters numeric values into our text bar. In our TextField we want to add the following properties. InputFormatter assures that our input is of a certain type, and keyboard type will pull up a numeric keyboard for mobile users:
 
 ```
 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
