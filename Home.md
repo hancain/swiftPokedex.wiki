@@ -40,10 +40,15 @@ If 'flutter doctor' gives "android license status unknown" error
 5) Hit 'y' over and over to accept licenses
 6) Run 'flutter doctor'
 
+
 Create “new flutter project” in Android Studio
+
 Use [...] button to navigate SDK path to where you installed “flutter” folder
+
 Check boxes for platform, language, etc depending on your needs
+
 Name the project “compound_word_inventer”
+
 Create the project based on the “Flutter Application” option
 
 ## Coding with Flutter: Dart language
@@ -55,7 +60,7 @@ Once you have everything installed and have created your project, it will take A
 
 You’ll mostly be working with lib/main.dart, the file where the main dart code exists. The first step of this tutorial is to delete all of the code inside lib/main.dart, and replace it:
 
-``import 'package:flutter/material.dart';
+```import 'package:flutter/material.dart';
 
 void main() => runApp(MyApp()); //instantiates the class defined V
 
@@ -74,7 +79,7 @@ class MyApp extends StatelessWidget {
       ),
     );
   }
-}``
+}```
 
 
 This code creates a stateless widget to act as the app screen, using a Material app with a segmented constructor that sets the app’s top bar, title, and body text. Almost everything in Flutter is a widget. 
@@ -87,22 +92,22 @@ For the next stage of the tutorial, you will be using a Dart Package called engl
 
 Add english_words to your Flutter dependencies in the pubspec.yaml file of your project:
 
-``dependencies:
+```dependencies:
     flutter:
         sdk: flutter
-    english_words: ^4.0.0``
+    english_words: ^4.0.0```
 
 Android Studio should prompt you that this is not installed, and offer a “pub get” button. Click on this button to actually install the package.
 
 Import the package using an import statement in lib/main.dart:
 
-``import 'package:english_words/english_words.dart';
-import 'package:flutter/material.dart';``
+```import 'package:english_words/english_words.dart';
+import 'package:flutter/material.dart';```
 
 Now you can use the package.
 
 In your lib/main.dart file, within your class, make the changes so that the code looks like this:
-``class MyApp extends StatelessWidget {
+```class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 *final compoundWord = WordPair.random();*
@@ -119,7 +124,7 @@ In your lib/main.dart file, within your class, make the changes so that the code
 ),
 );
   }
-}``
+}```
 
 Now, run your app if it’s not already running, or hit “rerun” in Android Studio to use the hot reload feature of Flutter. This feature allows you to run your app with the code changes, without losing the previous state of your app and having to start over from the beginning screen (this is more useful for a complicated app). Every time you hit rerun to trigger a hot reload of your app, a different compound word should appear.
 
