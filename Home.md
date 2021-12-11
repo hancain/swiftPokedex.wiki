@@ -8,6 +8,7 @@ Using this tutorial, you will build a simple Flutter app that uses a dependency 
 
 The screen of your application will look similar to this when you are done:
 
+![](https://github.com/hancain/swiftPokedex/blob/master/images/357%20I.pdf)
 
 [image description: mobile app screen with blue top bar, left-aligned text in top bar that reads "Welcome to Flutter". Centered in the middle of the screen is the word "OddSeal" in small sans serif font on a light grey background.]
 
@@ -87,6 +88,8 @@ class MyApp extends StatelessWidget {
 This code creates a stateless widget to act as the app screen, using a Material app with a segmented constructor that sets the app’s top bar, title, and body text. Almost everything in Flutter is a widget. 
 
 At this point, you should be able to run your app in Android Studio. To do this, you can either run an AVD and attach it to that virtual device, or you can choose to run it on your browser by selecting from the drop-down menu. Flutter allows you to run the app locally on Google Chrome, which is what we recommend for this tutorial. Your app should look like this on Chrome when you hit the green “run” button on Android Studio:
+
+![](https://github.com/hancain/swiftPokedex/blob/master/images/357%20II.pdf)
 
 [image description: tab in Google Chrome web browser. The tab text reads "Welcome to Flutter". The URL indicates that this is from localhost. The web page has a blue bar similar to the previous image, but this one has centered text and reads "Compound Word Inventor". Centered in the middle of the web page is the text "Compound Word Inventor" in small sans serif font on a light grey background.]
 
