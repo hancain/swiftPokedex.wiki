@@ -89,7 +89,8 @@ class _MyAppState extends State<MyApp> {
 
 Now inside your Scaffold instance, you want to add an app bar and body widgets for the screen. The body includes a text input and a text display: 
 
-`appBar: AppBar(
+```
+appBar: AppBar(
       	title: const Text('My App'),
     	),
     	body: Column(
@@ -111,7 +112,8 @@ Now inside your Scaffold instance, you want to add an app bar and body widgets f
     	      Text('Say hello!’)
              ]
        )
-)`
+)
+```
 
 A Flutter UI is made out of widgets. Above we are adding the appBar and body widgets to our application. Widgets are classes that can contain other widgets to build an app hierarchy, hence why we declared our app class to extend on “StatefulWidget” -- the app itself is a big widget! 
 
@@ -123,48 +125,57 @@ Now we can start to customize our application. To make our decimal to hex conver
 
 Open your pubspec.yaml file in your project and add a dependency to the units_converter package:
 
- `dependencies:
+```
+dependencies:
 	flutter:
 		sdk: flutter
-	units_converter: ^1.1.0 # add this line`
+	units_converter: ^1.1.0 # add this line
+```
 
 Next, android studio will prompt you to update your installed packages. You can do this by hitting “pub get” on the prompt, or typing this in your terminal:
 
-`$ dart pub get`
+```$ dart pub get```
 
 Now you should have successfully linked units_converter to your project!
 
 Next we want to use the units_converter functionality in our code.
 Start by adding the following imports to the top of our main.dart file:
 
-`import 'package:units_converter/units_converter.dart';`
+```import 'package:units_converter/units_converter.dart';```
 
 Next we move on to our main app body, we need to set up a stated string. Inside _MyAppState{, and before the @override line, we want to insert:
 
-`TextEditingController inputController = TextEditingController();
-String input = '';`
+```
+TextEditingController inputController = TextEditingController();
+String input = '';
+```
 
 Now we want to update our TextField label to prompt the user to ender a decimal number. Change the labelText line to be: 
 
-`labelText: 'Decimal number'`
+```labelText: 'Decimal number'```
 
 Now we need to make sure the user only enters numeric values into our text bar. In our TextField we want to decale the following properties. InputFormatter assures that our input is of a certain type, and keyboard type will pull up a numeric keyboard for mobile users:
 
-`inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-keyboardType: TextInputType.number,`
+```
+inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+keyboardType: TextInputType.number,
+```
              
 Now we need to take the text and convert it to hex! Inside setState((){ we want to add the next lines that use our conversion package: 
 
-`var number = NumeralSystems()..convert(NUMERAL_SYSTEMS.decimal, text);
-input = number.hexadecimal.stringValue!;`
+```
+var number = NumeralSystems()..convert(NUMERAL_SYSTEMS.decimal, text);
+input = number.hexadecimal.stringValue!;
+```
                
 Lastly we need to show our new value in our text output. Update your Text item as follows:
 
-`Text('Hexadecimal: ' + input)`
+```Text('Hexadecimal: ' + input)```
 
 Double check that your code looks as follows:
 
-`import 'package:flutter/material.dart';
+```
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:units_converter/units_converter.dart';
 
@@ -212,7 +223,8 @@ class _MyAppState extends State<MyApp> {
           ])),
     );
   }
-}`
+}
+```
 
 Now, run your app if it’s not already running, or hit “rerun” in Android Studio to use the hot reload feature of Flutter. This feature allows you to run your app with the code changes, without losing the previous state of your app and having to start over from the beginning screen (this is more useful for a complicated app). Every time you hit rerun to trigger a hot reload of your app, a different funny word should appear.
 
