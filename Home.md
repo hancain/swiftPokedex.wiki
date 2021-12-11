@@ -226,7 +226,7 @@ class _MyAppState extends State<MyApp> {
 }
 ```
 
-Now, run your app if it’s not already running, or hit “rerun” in Android Studio to use the hot reload feature of Flutter. This feature allows you to run your app with the code changes, without losing the previous state of your app and having to start over from the beginning screen (this is more useful for a complicated app). Every time you hit rerun to trigger a hot reload of your app, a different funny word should appear.
+Now, run your app if it’s not already running, or hit “rerun” in Android Studio to use the hot reload feature of Flutter. This feature allows you to run your app with the code changes, without losing the previous state of your app and having to start over from the beginning screen (this is more useful for a complicated app).
 
 Your app should now look like this on Chrome:
 
