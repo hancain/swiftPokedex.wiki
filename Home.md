@@ -60,7 +60,8 @@ Once you have everything installed and have created your project, it will take A
 
 You’ll mostly be working with lib/main.dart, the file where the main dart code exists. First thing’s first is that you will want to delete everything in lib/main.dart, from there you can begin writing your app! Start with importing flutter, instantiating a main instance, and creating a class for your app:
 
-`import 'package:flutter/material.dart';
+```
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 //main instance
@@ -83,7 +84,8 @@ class _MyAppState extends State<MyApp> {
         ),
         );
   }
-}`
+}
+```
 
 Now inside your Scaffold instance, you want to add an app bar and body widgets for the screen. The body includes a text input and a text display: 
 
