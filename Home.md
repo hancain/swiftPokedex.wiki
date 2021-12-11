@@ -62,56 +62,56 @@ Once you have everything installed and have created your project, it will take A
 
 You’ll mostly be working with lib/main.dart, the file where the main dart code exists. First thing’s first is that you will want to delete everything in lib/main.dart, from there you can begin writing your app! Start with importing flutter, instantiating a main instance, and creating a class for your app:
 
-```import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+`import 'package:flutter/material.dart';`
+`import 'package:flutter/services.dart';`
 
-//main instance
-void main() => runApp(const MyApp());
+`//main instance`
+`void main() => runApp(const MyApp());`
 
-class MyApp extends StatefulWidget {
-  const MyApp({Key? key}) : super(key: key);
+`class MyApp extends StatefulWidget {`
+  `const MyApp({Key? key}) : super(key: key);`
 
-  @override
-  _MyAppState createState() => _MyAppState();
-}
+  `@override`
+  `_MyAppState createState() => _MyAppState();`
+`}`
 
-class _MyAppState extends State<MyApp> {
-  @override
-  Widget build(BuildContext context) {
-	return MaterialApp(
-        title: 'My App',
-  	home: Scaffold(
-          //To be filled in next step
-        ),
-        );
-  }
-}```
+`class _MyAppState extends State<MyApp> {`
+  `@override`
+  `Widget build(BuildContext context) {`
+	`return MaterialApp(`
+        `title: 'My App',`
+  	`home: Scaffold(`
+          `//To be filled in next step`
+        `),`
+        `);`
+  `}`
+`}`
 
 Now inside your Scaffold instance, you want to add an app bar and body widgets for the screen. The body includes a text input and a text display: 
 
-```appBar: AppBar(
-      	title: const Text('My App'),
-    	),
-    	body: Column(
-	 // centers the content on the screen
-         mainAxisAlignment: MainAxisAlignment.center,
-         crossAxisAlignment: CrossAxisAlignment.center,
-	 // list of children widgets 
-             children: <Widget>[
-               TextField(
-                 controller: inputController,
-                 decoration: const InputDecoration(
-                   border: OutlineInputBorder(),
-                   labelText: 'Hello',
-                 ),
-                 onChanged: (text) {
- 	           setState(() {});
-       	         },
-               ),
-    	      Text('Say hello!’)
-             ]
-       )
-)```
+`appBar: AppBar(`
+      	`title: const Text('My App'),`
+    	`),`
+    	`body: Column(`
+	 `// centers the content on the screen`
+         `mainAxisAlignment: MainAxisAlignment.center,`
+         `crossAxisAlignment: CrossAxisAlignment.center,`
+	 `// list of children widgets `
+             `children: <Widget>[`
+               `TextField(`
+                 `controller: inputController,`
+                 `decoration: const InputDecoration(`
+                   `border: OutlineInputBorder(),`
+                   `labelText: 'Hello',`
+                 `),`
+                 `onChanged: (text) {`
+ 	           `setState(() {});`
+       	         `},`
+               `),`
+    	      `Text('Say hello!’)`
+             `]`
+       `)`
+`)`
 
 A Flutter UI is made out of widgets. Above we are adding the appBar and body widgets to our application. Widgets are classes that can contain other widgets to build an app hierarchy, hence why we declared our app class to extend on “StatefulWidget” -- the app itself is a big widget! 
 
@@ -123,44 +123,44 @@ Now we can start to customize our application. To make our decimal to hex conver
 
 Open your pubspec.yaml file in your project and add a dependency to the units_converter package:
 
-```dependencies:
-	flutter:
-		sdk: flutter
-	units_converter: ^1.1.0 # add this line```
+ `dependencies:`
+	`flutter:`
+		`sdk: flutter`
+	`units_converter: ^1.1.0 # add this line`
 
 Next, android studio will prompt you to update your installed packages. You can do this by hitting “pub get” on the prompt, or typing this in your terminal:
 
-```$ dart pub get```
+`$ dart pub get`
 
 Now you should have successfully linked units_converter to your project!
 
 Next we want to use the units_converter functionality in our code.
 Start by adding the following imports to the top of our main.dart file:
 
-```import 'package:units_converter/units_converter.dart';```
+`import 'package:units_converter/units_converter.dart';`
 
 Next we move on to our main app body, we need to set up a stated string. Inside _MyAppState{, and before the @override line, we want to insert:
 
-	```TextEditingController inputController = TextEditingController();
-  	String input = '';```
+`TextEditingController inputController = TextEditingController();`
+`String input = '';`
 
 Now we want to update our TextField label to prompt the user to ender a decimal number. Change the labelText line to be: 
 
-	```labelText: 'Decimal number'```
+`labelText: 'Decimal number'`
 
 Now we need to make sure the user only enters numeric values into our text bar. In our TextField we want to decale the following properties. InputFormatter assures that our input is of a certain type, and keyboard type will pull up a numeric keyboard for mobile users:
 
-       ```inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-          keyboardType: TextInputType.number,```
+`inputFormatters: [FilteringTextInputFormatter.digitsOnly],`
+`keyboardType: TextInputType.number,`
              
 Now we need to take the text and convert it to hex! Inside setState((){ we want to add the next lines that use our conversion package: 
 
-	```var number = NumeralSystems()..convert(NUMERAL_SYSTEMS.decimal, text);
-           input = number.hexadecimal.stringValue!;```
+`var number = NumeralSystems()..convert(NUMERAL_SYSTEMS.decimal, text);`
+`input = number.hexadecimal.stringValue!;`
                
 Lastly we need to show our new value in our text output. Update your Text item as follows:
 
-	```Text('Hexadecimal: ' + input)```
+`Text('Hexadecimal: ' + input)`
 
 Double check that your code looks as follows:
 
