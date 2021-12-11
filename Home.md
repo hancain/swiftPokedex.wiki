@@ -8,7 +8,7 @@ Using this tutorial, you will build a simple Flutter app that uses a dependency 
 
 The screen of your application will look similar to this when you are done:
 
-![](images/357 I.pdf)
+![](https://github.com/hancain/swiftPokedex/blob/62e13631c40fd1da223f9b463513fa9a0ea2139e/images/357%20I.pdf)
 
 [image description: mobile app screen with blue top bar, left-aligned text in top bar that reads "Welcome to Flutter". Centered in the middle of the screen is the word "OddSeal" in small sans serif font on a light grey background.]
 
