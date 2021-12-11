@@ -4,13 +4,11 @@ Sarah Arnott, Hannah Cain, Hayden Garrett
 # Overview
 Flutter is an “open-source framework by Google for building beautiful multi-platform applications from a single codebase”. Apps created using Flutter can launch on any supported device with no code changes, and use the appearance of Google UIs so they look as pretty as Google products. Flutter is stable and reliable, because it is vetted and maintained by Google.
 
-Using this tutorial, you will build a simple Flutter app that uses a dependency to print “new” English compound words to the screen. It showcases the Widget feature of Flutter and the hot reload ability.
+Using this tutorial, you will build a simple Flutter app that uses a dependency to convert a decimal number to hexadecimal. It showcases the Widget feature of Flutter and the hot reload ability.
 
 The screen of your application will look similar to this when you are done:
 
-[image I](https://github.com/hancain/swiftPokedex/blob/62e13631c40fd1da223f9b463513fa9a0ea2139e/images/357%20I.pdf)
-
-[image description: mobile app screen with blue top bar, left-aligned text in top bar that reads "Welcome to Flutter". Centered in the middle of the screen is the word "OddSeal" in small sans serif font on a light grey background.]
+[Image II](https://github.com/hancain/swiftPokedex/blob/7f99b05d2f57b3bb01db113d9bf635bd3a94dd65/images/357%20II.png)
 
 # Getting Started
 To use this tutorial, you will need to install [Android Studio](https://developer.android.com/studio/) and [Flutter](https://docs.flutter.dev/get-started/install).
