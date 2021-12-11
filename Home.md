@@ -60,85 +60,165 @@ You can’t use Flutter without the programming language Dart, which all Flutter
 # Coding the Tutorial
 Once you have everything installed and have created your project, it will take Android Studio a few minutes to get everything set up. Once the loading bars are no longer appearing in the lower right corner of the IDE, if you have a bunch of files in the project structure, you should be ready to start coding.
 
-You’ll mostly be working with lib/main.dart, the file where the main dart code exists. The first step of this tutorial is to delete all of the code inside lib/main.dart, and replace it:
+You’ll mostly be working with lib/main.dart, the file where the main dart code exists. First thing’s first is that you will want to delete everything in lib/main.dart, from there you can begin writing your app! Start with importing flutter, instantiating a main instance, and creating a class for your app:
 
 ```import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
-void main() => runApp(MyApp()); //instantiates the class defined V
+//main instance
+void main() => runApp(const MyApp());
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
+  const MyApp({Key? key}) : super(key: key);
+
+  @override
+  _MyAppState createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Compound Word Inventor',
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Compound Word Inventor'),
+	return MaterialApp(
+        title: 'My App',
+  	home: Scaffold(
+          //To be filled in next step
         ),
-        body: const Center(
-          child: Text('Compound Word Inventor'),
-        ),
-      ),
-    );
+        );
   }
-}
-```
+}```
 
+Now inside your Scaffold instance, you want to add an app bar and body widgets for the screen. The body includes a text input and a text display: 
 
-This code creates a stateless widget to act as the app screen, using a Material app with a segmented constructor that sets the app’s top bar, title, and body text. Almost everything in Flutter is a widget. 
+```appBar: AppBar(
+      	title: const Text('My App'),
+    	),
+    	body: Column(
+	 // centers the content on the screen
+         mainAxisAlignment: MainAxisAlignment.center,
+         crossAxisAlignment: CrossAxisAlignment.center,
+	 // list of children widgets 
+             children: <Widget>[
+               TextField(
+                 controller: inputController,
+                 decoration: const InputDecoration(
+                   border: OutlineInputBorder(),
+                   labelText: 'Hello',
+                 ),
+                 onChanged: (text) {
+ 	           setState(() {});
+       	         },
+               ),
+    	      Text('Say hello!’)
+             ]
+       )
+)```
 
-At this point, you should be able to run your app in Android Studio. To do this, you can either run an AVD and attach it to that virtual device, or you can choose to run it on your browser by selecting from the drop-down menu. Flutter allows you to run the app locally on Google Chrome, which is what we recommend for this tutorial. Your app should look like this on Chrome when you hit the green “run” button on Android Studio:
+A Flutter UI is made out of widgets. Above we are adding the appBar and body widgets to our application. Widgets are classes that can contain other widgets to build an app hierarchy, hence why we declared our app class to extend on “StatefulWidget” -- the app itself is a big widget! 
 
-![](https://github.com/hancain/swiftPokedex/blob/master/images/357%20I.png)
+Now you can run your app in android studio. To do this, you can either run an AVD and attach it to that virtual device, or you can choose to run it on your browser by selecting from the drop-down menu. Flutter allows you to run the app locally on Google Chrome, which is what we are using below. Your app should look like this on Chrome when you hit the green “run” button on Android Studio:
 
-[image description: tab in Google Chrome web browser. The tab text reads "Welcome to Flutter". The URL indicates that this is from localhost. The web page has a blue bar similar to the previous image, but this one has centered text and reads "Compound Word Inventor". Centered in the middle of the web page is the text "Compound Word Inventor" in small sans serif font on a light grey background.]
+[Image I](https://github.com/hancain/swiftPokedex/blob/7f99b05d2f57b3bb01db113d9bf635bd3a94dd65/images/357%20I.png)
 
-For the next stage of the tutorial, you will be using a Dart Package called english_words. To use this package:
+Now we can start to customize our application. To make our decimal to hex converter, we can add an external Dart Package that calculates this conversion for us. This package is called units_converter, and it can be imported to your project as follows:
 
-Add english_words to your Flutter dependencies in the pubspec.yaml file of your project:
+Open your pubspec.yaml file in your project and add a dependency to the units_converter package:
 
 ```dependencies:
-    flutter:
-        sdk: flutter
-    english_words: ^4.0.0
-```
+	flutter:
+		sdk: flutter
+	units_converter: ^1.1.0 # add this line```
 
-Android Studio should prompt you that this is not installed, and offer a “pub get” button. Click on this button to actually install the package.
+Next, android studio will prompt you to update your installed packages. You can do this by hitting “pub get” on the prompt, or typing this in your terminal:
 
-Import the package using an import statement in lib/main.dart:
+```$ dart pub get```
 
-```import 'package:english_words/english_words.dart';
-import 'package:flutter/material.dart';
-```
+Now you should have successfully linked units_converter to your project!
 
-Now you can use the package.
+Next we want to use the units_converter functionality in our code.
+Start by adding the following imports to the top of our main.dart file:
 
-In your lib/main.dart file, within your class, make the changes so that the code looks like this:
-```class MyApp extends StatelessWidget {
+```import 'package:units_converter/units_converter.dart';```
+
+Next we move on to our main app body, we need to set up a stated string. Inside _MyAppState{, and before the @override line, we want to insert:
+
+	```TextEditingController inputController = TextEditingController();
+  	String input = '';```
+
+Now we want to update our TextField label to prompt the user to ender a decimal number. Change the labelText line to be: 
+
+	```labelText: 'Decimal number'```
+
+Now we need to make sure the user only enters numeric values into our text bar. In our TextField we want to decale the following properties. InputFormatter assures that our input is of a certain type, and keyboard type will pull up a numeric keyboard for mobile users:
+
+       ```inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          keyboardType: TextInputType.number,```
+             
+Now we need to take the text and convert it to hex! Inside setState((){ we want to add the next lines that use our conversion package: 
+
+	```var number = NumeralSystems()..convert(NUMERAL_SYSTEMS.decimal, text);
+           input = number.hexadecimal.stringValue!;```
+               
+Lastly we need to show our new value in our text output. Update your Text item as follows:
+
+	```Text('Hexadecimal: ' + input)```
+
+Double check that your code looks as follows:
+
+```import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:units_converter/units_converter.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatefulWidget {
+  const MyApp({Key? key}) : super(key: key);
+
+  @override
+  _MyAppState createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  TextEditingController inputController = TextEditingController();
+  String input = '';
+
   @override
   Widget build(BuildContext context) {
-*final compoundWord = WordPair.random();*
     return MaterialApp(
-      title: 'Compound Word Inventor',
+      title: 'My App',
       home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Welcome to Flutter'),
-        ),
-        body: ~~const~~ Center(
-          child: Text(*compoundWord.asPascalCase*),
-          *style: TextStyle(fontSize: 30), //increases font size* 
-        ),
-      ),
+          appBar: AppBar(
+            title: const Text('My App'),
+          ),
+          body:Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: <Widget>[
+            TextField(
+              controller: inputController,
+              decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                labelText: 'Decimal number',
+              ),
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              keyboardType: TextInputType.number,
+              onChanged: (text) {
+                setState(() {
+                  var number = NumeralSystems()..convert(NUMERAL_SYSTEMS.decimal, text);
+                  input = number.hexadecimal.stringValue!;
+                });
+              },
+            ),
+            Text('Hexadecimal: ' + input)
+          ])),
     );
   }
-}
-```
+}```
 
-Now, run your app if it’s not already running, or hit “rerun” in Android Studio to use the hot reload feature of Flutter. This feature allows you to run your app with the code changes, without losing the previous state of your app and having to start over from the beginning screen (this is more useful for a complicated app). Every time you hit rerun to trigger a hot reload of your app, a different compound word should appear.
+Now, run your app if it’s not already running, or hit “rerun” in Android Studio to use the hot reload feature of Flutter. This feature allows you to run your app with the code changes, without losing the previous state of your app and having to start over from the beginning screen (this is more useful for a complicated app). Every time you hit rerun to trigger a hot reload of your app, a different funny word should appear.
 
 Your app should now look like this on Chrome:
 
-[image description: a Google Chrome tab identical to the previous one described, but the text centered in the web page is larger and reads "WillDepth".]
+[Image II](https://github.com/hancain/swiftPokedex/blob/7f99b05d2f57b3bb01db113d9bf635bd3a94dd65/images/357%20II.png)
 
 ## Further Discussion & Conclusions
 
