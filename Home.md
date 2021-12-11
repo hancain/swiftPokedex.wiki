@@ -122,10 +122,10 @@ In your lib/main.dart file, within your class, make the changes so that the code
         ),
         body: ~~const~~ Center(
           child: Text(*compoundWord.asPascalCase*),
-          *style: TextStyle(fontSize: 30), //increases font size*
-),
-),
-);
+          *style: TextStyle(fontSize: 30), //increases font size* 
+        ),
+      ),
+    );
   }
 }
 ```
