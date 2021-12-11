@@ -8,7 +8,7 @@ Using this tutorial, you will build a simple Flutter app that uses a dependency 
 
 The screen of your application will look similar to this when you are done:
 
-![](https://drive.google.com/file/d/1qXF7vFY_JZLmJEn_U4XfYDXKCuM01tXx/view?usp=sharing)
+[image description: mobile app screen with blue top bar, left-aligned text in top bar that reads "Welcome to Flutter". Centered in the middle of the screen is the word "OddSeal" in small sans serif font on a light grey background.]
 
 # Getting Started
 To use this tutorial, you will need to install [Android Studio](https://developer.android.com/studio/) and [Flutter](https://docs.flutter.dev/get-started/install).
@@ -81,7 +81,7 @@ This code creates a stateless widget to act as the app screen, using a Material 
 
 At this point, you should be able to run your app in Android Studio. To do this, you can either run an AVD and attach it to that virtual device, or you can choose to run it on your browser by selecting from the drop-down menu. Flutter allows you to run the app locally on Google Chrome, which is what we recommend for this tutorial. Your app should look like this on Chrome when you hit the green “run” button on Android Studio:
 
-![](https://drive.google.com/file/d/15XYof7Q869GmxF7k27eXXPJYFxWEW9GK/view?usp=sharing)
+[image description: tab in Google Chrome web browser. The tab text reads "Welcome to Flutter". The URL indicates that this is from localhost. The web page has a blue bar similar to the previous image, but this one has centered text and reads "Compound Word Inventor". Centered in the middle of the web page is the text "Compound Word Inventor" in small sans serif font on a light grey background.]
 
 For the next stage of the tutorial, you will be using a Dart Package called english_words. To use this package:
 
@@ -125,7 +125,7 @@ Now, run your app if it’s not already running, or hit “rerun” in Android S
 
 Your app should now look like this on Chrome:
 
-![](https://drive.google.com/file/d/1Qns6wBZxjN08zWB_r3B1taFP2PhXBbkJ/view?usp=sharing)
+[image description: a Google Chrome tab identical to the previous one described, but the text centered in the web page is larger and reads "WillDepth".]
 
 ## Further Discussion & Conclusions
 
